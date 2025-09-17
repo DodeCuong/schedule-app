@@ -1,0 +1,179 @@
+$primary: #6a11cb;
+$secondary: #2575fc;
+
+.schedule-container {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  background: linear-gradient(135deg, $primary, $secondary);
+  min-height: 100vh;
+  color: #333;
+
+  .header {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+
+    .week-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+
+      button {
+        background: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+    }
+  }
+  .white{
+    background-color: white;
+  .employee-select {
+    text-align: center;
+    margin: 20px 0;
+    color: #6a11cb;
+
+    select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .selected {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #6a11cb;
+    }
+  }
+
+  .table-section {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      height: 500px;
+
+      th, td {
+        border: 1px solid #ddd;
+        text-align: center;
+        padding: 12px;
+      }
+
+      th {
+        background: $secondary;
+        color: white;
+      }
+
+      .shift {
+        background: $primary;
+        color: white;
+        font-weight: bold;
+      }
+
+      .cell {
+        cursor: pointer;
+        min-height: 50px;
+
+        .tag {
+          background: #2ecc71;
+          color: white;
+          padding: 4px 8px;
+          border-radius: 6px;
+          margin: 3px;
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          font-size: 0.9rem;
+
+          .remove {
+            font-weight: bold;
+            cursor: pointer;
+          }
+        }
+      }
+    }
+  }
+}
+
+  .actions {
+    text-align: center;
+    margin-top: 20px;
+
+    button {
+      margin: 0 10px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .save {
+      background: #2ecc71;
+      color: white;
+
+      &:disabled {
+        background: #aaa;
+        cursor: not-allowed;
+      }
+    }
+
+    .cancel {
+      background: #e74c3c;
+      color: white;
+    }
+  }
+}
+/* App.scss */
+
+/* Giữ nguyên phần code trước đó ... */
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .schedule-container {
+    padding: 10px;
+
+    .header h1 {
+      font-size: 1.5rem;
+    }
+
+    .table-section {
+      table {
+        font-size: 0.9rem;
+
+        th, td {
+          padding: 8px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .schedule-container {
+    .header {
+      h1 {
+        font-size: 1.2rem;
+      }
+
+      .week-nav {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    .employee-select {
+      select {
+        width: 100%;
+        margin-top: 8px;
+      }
+    }
+  }
+}
